@@ -66,7 +66,7 @@ export interface Activity {
 }
 
 export type ViewMode = 'table' | 'cards' | 'kanban' | 'map' | 'analytics';
-export type AppView = 'discovery' | 'leads' | 'outreach' | 'analytics' | 'crm' | 'settings';
+export type AppView = 'discovery' | 'leads' | 'outreach' | 'analytics' | 'crm' | 'map' | 'settings';
 export type AuthView = 'landing' | 'login' | 'register';
 
 // ============================================

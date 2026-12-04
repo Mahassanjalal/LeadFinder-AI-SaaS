@@ -37,6 +37,11 @@ export function LeadDashboard() {
   const [selectedLeadId, setSelectedLeadId] = useState<string | null>(null);
   const [detailOpen, setDetailOpen] = useState(false);
 
+  // When the sidebar "Map" entry is clicked, force the map view mode.
+  useEffect(() => {
+    if (activeView === 'map' && viewMode !== 'map') setViewMode('map');
+  }, [activeView, viewMode, setViewMode]);
+
   // Fetch leads on mount
   const fetchLeads = useCallback(async () => {
     setLoading(true);

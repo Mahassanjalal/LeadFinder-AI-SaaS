@@ -39,6 +39,22 @@ export async function POST(request: NextRequest) {
         }
         break;
       }
+      case 'invoice.payment_failed': {
+        const invoice = event.data.object as Stripe.Invoice;
+        const sub = invoice.parent?.subscription_details?.subscription;
+        const subId = typeof sub === 'string' ? sub : sub?.id;
+        if (subId) {
+          const subscription = await stripe.subscriptions.retrieve(subId);
+          const orgId = subscription.metadata?.orgId;
+          if (orgId) {
+            await db.subscription.updateMany({
+              where: { orgId, status: 'active' },
+              data: { status: 'past_due' },
+            });
+          }
+        }
+        break;
+      }
       case 'customer.subscription.updated':
       case 'customer.subscription.deleted': {
         const subscription = event.data.object as Stripe.Subscription;

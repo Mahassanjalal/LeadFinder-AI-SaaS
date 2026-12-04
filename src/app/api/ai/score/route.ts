@@ -101,7 +101,7 @@ export async function POST(request: NextRequest) {
       try {
         const explanations = generateExplanations(lead, scores);
         await db.lead.update({
-          where: { id: leadId },
+          where: { id: leadId, orgId: org.id },
           data: {
             leadScore: scores.leadScore,
             digitalMaturity: scores.digitalMaturity,

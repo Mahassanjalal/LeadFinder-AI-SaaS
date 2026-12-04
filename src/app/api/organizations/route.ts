@@ -102,3 +102,29 @@ export async function PATCH(request: NextRequest) {
     return NextResponse.json({ error: 'Failed to update organization' }, { status: 500 });
   }
 }
+
+// DELETE: permanently delete the current organization (owner only).
+// All related records (memberships, subscriptions, leads, saved searches,
+// invites) cascade-delete via the schema relations.
+export async function DELETE(request: NextRequest) {
+  try {
+    const guard = await requirePermission('organization:delete');
+    if (!guard.ok) return guard.response;
+
+    // Require an explicit confirmation in the body to avoid accidental deletes.
+    const body = await request.json().catch(() => ({}));
+    if (body?.confirm !== 'DELETE') {
+      return NextResponse.json(
+        { error: 'Confirmation required. Send { "confirm": "DELETE" }.' },
+        { status: 400 }
+      );
+    }
+
+    await db.organization.delete({ where: { id: guard.auth.org.id } });
+
+    return NextResponse.json({ success: true });
+  } catch (error) {
+    console.error('Error deleting organization:', error);
+    return NextResponse.json({ error: 'Failed to delete organization' }, { status: 500 });
+  }
+}

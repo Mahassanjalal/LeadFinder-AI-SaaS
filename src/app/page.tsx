@@ -85,7 +85,7 @@ function AppContent() {
   // Main app
   return (
     <AppShell>
-      {(activeView === 'leads' || activeView === 'discovery') && <LeadDashboard />}
+      {(activeView === 'leads' || activeView === 'discovery' || activeView === 'map') && <LeadDashboard />}
       {activeView === 'outreach' && <OutreachAssistant />}
       {activeView === 'analytics' && <AnalyticsDashboard />}
       {activeView === 'crm' && <CrmView />}
