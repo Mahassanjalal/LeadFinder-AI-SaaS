@@ -76,10 +76,9 @@ export async function checkLimit(orgId: string, type: string): Promise<{ allowed
     const limitField = limitFields[type];
     const limit = limitField && plan ? (plan.limits as Record<string, number>)[limitField] : -1;
 
-    // -1 (or missing) means unlimited
+    // -1 (or missing) means unlimited for this feature type
     if (limit === -1 || limit == null) {
-      const remainingCredits = subscription.creditsPerMonth - subscription.creditsUsed;
-      return { allowed: remainingCredits > 0, remaining: remainingCredits, limit: -1 };
+      return { allowed: true, remaining: Infinity, limit: -1 };
     }
 
     // Count usage of this type in the current month

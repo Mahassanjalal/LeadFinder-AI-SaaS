@@ -1,7 +1,9 @@
 'use client';
 
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, Users, Send, BarChart3, ClipboardList, Settings, Sparkles, PanelLeftClose, PanelLeft, Crown } from 'lucide-react';
+import {
+  Search, Users, Send, Map, BarChart3, ClipboardList, Settings, Sparkles, PanelLeftClose, PanelLeft, Crown
+} from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { Badge } from '@/components/ui/badge';
@@ -25,6 +27,7 @@ const navItems: NavItem[] = [
   { label: 'Outreach', view: 'outreach', icon: Send, feature: 'aiOutreach' },
   { label: 'Analytics', view: 'analytics', icon: BarChart3, feature: 'analyticsView' },
   { label: 'CRM', view: 'crm', icon: ClipboardList, feature: 'crmFeatures' },
+  { label: 'Map', view: 'map', icon: Map, feature: 'mapview' },
 ];
 
 const settingsItem: NavItem = { label: 'Settings', view: 'settings', icon: Settings };

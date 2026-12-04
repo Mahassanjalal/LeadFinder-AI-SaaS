@@ -2,6 +2,7 @@ import { db } from '@/lib/db';
 import { NextRequest, NextResponse } from 'next/server';
 import { requirePermission } from '@/lib/api-auth';
 import { deterministicScore } from '@/lib/scoring';
+import { trackUsage } from '@/lib/usage';
 
 // Lightweight CSV parser that handles quoted fields, commas, and newlines.
 function parseCSV(text: string): string[][] {
@@ -149,6 +150,11 @@ export async function POST(request: NextRequest) {
       } catch (err) {
         errors.push(`Row ${i + 1}: ${(err as Error).message || 'create failed'}`);
       }
+    }
+
+    // Meter the import (one discovery credit per import)
+    if (imported > 0) {
+      await trackUsage(org.id, session.userId, 'discovery', `Imported ${imported} leads via CSV`);
     }
 
     return NextResponse.json({ imported, skipped: rows.length - 1 - imported, errors: errors.slice(0, 20) });
